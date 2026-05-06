@@ -1,0 +1,302 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect */
+  z-index: 0;
+  animation: slowZoomOutFade 12s ease-out forwards;
+  transform-origin: center center;
+}
+
+@keyframes slowZoomOutFade {
+  0% { 
+    transform: scale(1.1); 
+    opacity: 0; 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  100% { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding-top: 80px; /* Offset for navbar */
+}
+
+.hero-content h1 {
+  color: white;
+  font-size: 4.5rem;
+  font-weight: 400;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.hero-btn {
+  color: white;
+  border-color: white;
+}
+
+.hero-btn:hover {
+  background-color: white;
+  color: var(--color-secondary);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  opacity: 0.8;
+}
+
+.hero-scroll-indicator span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  font-family: var(--font-sans);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background-color: rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  animation: scrollDown 2s infinite ease-in-out;
+}
+
+@keyframes scrollDown {
+  0% { top: -100%; }
+  50% { top: 100%; }
+  100% { top: 100%; }
+}
+
+/* Intro Section */
+.intro-section {
+  padding: 120px 0;
+  background-color: var(--color-bg-light);
+}
+
+.intro-container {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.intro-text {
+  flex: 1;
+  padding-right: 40px;
+}
+
+.intro-text h2 {
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  color: var(--color-secondary);
+}
+
+.intro-text p {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  line-height: 2;
+}
+
+.intro-image-wrapper {
+  flex: 1;
+  height: 600px;
+  position: relative;
+}
+
+.intro-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.intro-image-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 50%;
+  height: 50%;
+  border-bottom: 1px solid var(--color-primary);
+  border-right: 1px solid var(--color-primary);
+  z-index: 0;
+}
+
+/* Rooms Section */
+.rooms-section {
+  padding: 120px 0;
+  background-color: var(--color-bg-white);
+}
+
+.section-header.center {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-header h2 {
+  font-size: 3rem;
+  margin-top: 10px;
+}
+
+.rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.room-row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.room-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.room-image-col {
+  flex: 6;
+  height: 500px;
+}
+
+.room-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition-slow);
+}
+
+.room-image-col:hover .room-image {
+  transform: scale(1.03);
+}
+
+.room-info-col {
+  flex: 4;
+}
+
+.room-info-content {
+  padding: 40px;
+  background-color: var(--color-bg-light);
+  margin-left: -100px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-sm);
+}
+
+.room-row.reverse .room-info-content {
+  margin-left: 0;
+  margin-right: -100px;
+}
+
+.room-info-content h3 {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+}
+
+.room-desc {
+  color: var(--color-text-muted);
+  margin-bottom: 30px;
+  font-size: 1.05rem;
+}
+
+.room-price-info {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+
+.room-price-info .price {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--color-primary);
+}
+
+.room-price-info .price-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 992px) {
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .intro-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .intro-text {
+    padding-right: 0;
+  }
+  
+  .room-row, .room-row.reverse {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .room-info-content {
+    margin: -40px 20px 0 20px !important;
+    padding: 30px;
+  }
+  
+  .room-image-col {
+    width: 100%;
+    height: 400px;
+  }
+}
